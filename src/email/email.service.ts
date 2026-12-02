@@ -60,6 +60,12 @@ export class EmailService {
   }
 
   async sendEmail(to: string, subject: string, text: string, html: string) {
+    // Render's free tier blocks SMTP ports (25, 465, 587). When BREVO_API_KEY is
+    // set, send over HTTPS (port 443) through Brevo's API instead.
+    if (this.configService.get<string>('BREVO_API_KEY')) {
+      return this.sendWithBrevo(to, subject, text, html);
+    }
+
     const transporter = this.createTransporter();
     const from =
       this.configService.get<string>('SMTP_FROM') ??
@@ -76,6 +82,59 @@ export class EmailService {
     } finally {
       transporter.close();
     }
+  }
+
+  private async sendWithBrevo(
+    to: string,
+    subject: string,
+    text: string,
+    html: string,
+  ): Promise<{ messageId: string }> {
+    const apiKey = this.configService.get<string>('BREVO_API_KEY');
+    const rawSender =
+      this.configService.get<string>('BREVO_SENDER') ??
+      this.configService.get<string>('SMTP_FROM') ??
+      this.configService.get<string>('SMTP_USER') ??
+      '';
+
+    // Accepts "Display Name <address@example.com>" or a plain address.
+    const match = /^\s*(?:"?([^"<]*?)"?\s*)?<([^>]+)>\s*$/.exec(rawSender);
+    const senderEmail = (match ? match[2] : rawSender).trim();
+    const senderName = (match?.[1] ?? '').trim() || 'Online Job Board';
+
+    if (!senderEmail) {
+      throw new Error(
+        'Set BREVO_SENDER (or SMTP_FROM) to the sender address verified in Brevo.',
+      );
+    }
+
+    const response = await fetch('https://api.brevo.com/v3/smtp/email', {
+      method: 'POST',
+      headers: {
+        accept: 'application/json',
+        'content-type': 'application/json',
+        'api-key': apiKey as string,
+      },
+      body: JSON.stringify({
+        sender: { name: senderName, email: senderEmail },
+        to: [{ email: to }],
+        subject,
+        textContent: text,
+        htmlContent: html,
+      }),
+    });
+
+    if (!response.ok) {
+      const details = await response.text().catch(() => '');
+      throw new Error(
+        `Brevo email request failed (${response.status}): ${details.slice(0, 300)}`,
+      );
+    }
+
+    const result = (await response.json().catch(() => ({}))) as {
+      messageId?: string;
+    };
+    return { messageId: result.messageId ?? 'brevo' };
   }
 
   async sendNotificationEmail(to: string, subject: string, message: string) {

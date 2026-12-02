@@ -106,4 +106,29 @@ describe('EmailService', () => {
       }),
     );
   });
+  it('sends through the Brevo HTTPS API when BREVO_API_KEY is set', async () => {
+    configValues.BREVO_API_KEY = 'brevo-key';
+    configValues.SMTP_FROM = 'Online Job Board <sender@example.com>';
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ messageId: 'brevo-id' }),
+    });
+    vi.stubGlobal('fetch', fetchMock);
+
+    await expect(
+      service.sendEmail('candidate@example.com', 'Subject', 'text', '<p>html</p>'),
+    ).resolves.toEqual({ messageId: 'brevo-id' });
+
+    expect(nodemailer.createTransport).not.toHaveBeenCalled();
+    const [url, init] = fetchMock.mock.calls[0];
+    expect(url).toBe('https://api.brevo.com/v3/smtp/email');
+    expect(init.headers['api-key']).toBe('brevo-key');
+    expect(JSON.parse(init.body)).toMatchObject({
+      sender: { name: 'Online Job Board', email: 'sender@example.com' },
+      to: [{ email: 'candidate@example.com' }],
+    });
+
+    delete configValues.BREVO_API_KEY;
+    vi.unstubAllGlobals();
+  });
 });
