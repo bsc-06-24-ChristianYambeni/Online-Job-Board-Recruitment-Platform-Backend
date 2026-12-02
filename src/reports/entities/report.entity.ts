@@ -18,30 +18,30 @@ export enum ReportStatus {
 
 @Entity('reports')
 @Index('IX_REPORTS_STATUS', ['status'])
-@Check('CK_REPORTS_TARGET_TYPE', "TARGET_TYPE IN ('user', 'job')")
-@Check('CK_REPORTS_STATUS', "STATUS IN ('pending', 'resolved', 'dismissed')")
+@Check('CK_REPORTS_TARGET_TYPE', '"TARGET_TYPE" IN (\'user\', \'job\')')
+@Check('CK_REPORTS_STATUS', '"STATUS" IN (\'pending\', \'resolved\', \'dismissed\')')
 export class Report {
-  @PrimaryGeneratedColumn({ name: 'REPORT_ID', type: 'number' })
+  @PrimaryGeneratedColumn({ name: 'REPORT_ID', type: 'int' })
   reportId: number;
 
-  @Column({ name: 'REPORTER_ID', type: 'number' })
+  @Column({ name: 'REPORTER_ID', type: 'int' })
   reporterId: number;
 
-  @Column({ name: 'TARGET_TYPE', type: 'varchar2', length: 20 })
+  @Column({ name: 'TARGET_TYPE', type: 'varchar', length: 20 })
   targetType: ReportTargetType;
 
-  @Column({ name: 'TARGET_ID', type: 'varchar2', length: 36 })
+  @Column({ name: 'TARGET_ID', type: 'varchar', length: 36 })
   targetId: string;
 
-  @Column({ name: 'REASON', type: 'varchar2', length: 200 })
+  @Column({ name: 'REASON', type: 'varchar', length: 200 })
   reason: string;
 
-  @Column({ name: 'DETAILS', type: 'varchar2', length: 2000 })
+  @Column({ name: 'DETAILS', type: 'varchar', length: 2000 })
   details: string;
 
   @Column({
     name: 'STATUS',
-    type: 'varchar2',
+    type: 'varchar',
     length: 20,
     default: ReportStatus.PENDING,
   })
@@ -49,7 +49,7 @@ export class Report {
 
   @Column({
     name: 'RESOLUTION',
-    type: 'varchar2',
+    type: 'varchar',
     length: 2000,
     nullable: true,
   })

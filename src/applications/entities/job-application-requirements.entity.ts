@@ -10,19 +10,19 @@ import { Job } from '../../jobs/entities/jobs.entity.js';
 
 @Entity('JOB_APPLICATION_REQUIREMENTS')
 export class JobApplicationRequirement {
-  @PrimaryGeneratedColumn({ name: 'REQUIREMENT_ID', type: 'number' })
+  @PrimaryGeneratedColumn({ name: 'REQUIREMENT_ID', type: 'int' })
   requirementId: number;
 
-  @Column({ name: 'FIELD_KEY', type: 'varchar2', length: 50 })
+  @Column({ name: 'FIELD_KEY', type: 'varchar', length: 50 })
   fieldKey: string;
 
-  @Column({ name: 'FIELD_LABEL', type: 'varchar2', length: 100 })
+  @Column({ name: 'FIELD_LABEL', type: 'varchar', length: 100 })
   fieldLabel: string;
 
-  @Column({ name: 'IS_REQUIRED', type: 'number', default: 0 })
+  @Column({ name: 'IS_REQUIRED', type: 'int', default: 0 })
   isRequired: number;
 
-  @Column({ name: 'IS_ENABLED', type: 'number', default: 1 })
+  @Column({ name: 'IS_ENABLED', type: 'int', default: 1 })
   isEnabled: number;
 
   @ManyToOne(() => Job, (job) => job.applicationRequirements, {

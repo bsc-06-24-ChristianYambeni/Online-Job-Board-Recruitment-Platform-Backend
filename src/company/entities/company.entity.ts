@@ -26,27 +26,27 @@ export class Company {
 
   @Column({
     name: 'registration_number',
-    type: 'varchar2',
+    type: 'varchar',
     length: 50,
   })
   registrationNumber: string;
 
   @Column({
     name: 'company_name',
-    type: 'varchar2',
+    type: 'varchar',
     length: 150,
   })
   companyName: string;
 
   @Column({
-    type: 'varchar2',
+    type: 'varchar',
     length: 2000,
     nullable: true,
   })
   description: string | null;
 
   @Column({
-    type: 'varchar2',
+    type: 'varchar',
     length: 255,
     nullable: true,
   })
@@ -54,7 +54,7 @@ export class Company {
 
   @Column({
     name: 'verification_status',
-    type: 'varchar2',
+    type: 'varchar',
     length: 20,
     default: VerificationStatus.PENDING,
   })
@@ -69,7 +69,7 @@ export class Company {
 
   @Column({
     name: 'employer_id',
-    type: 'number',
+    type: 'int',
     nullable: true,
   })
   employerId: number | null;

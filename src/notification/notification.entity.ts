@@ -10,17 +10,17 @@ export class Notification {
   @PrimaryGeneratedColumn()
   ID: number;
 
-  @Column({ name: 'USER_ID', type: 'number' })
+  @Column({ name: 'USER_ID', type: 'int' })
   userId: number;
 
-  @Column({ name: 'MESSAGE', type: 'varchar2', length: 1000 })
+  @Column({ name: 'MESSAGE', type: 'varchar', length: 1000 })
   message: string;
 
-  @Column({ name: 'IS_READ', type: 'number', default: 0 })
+  @Column({ name: 'IS_READ', type: 'int', default: 0 })
   isRead: number;
   @Column({
   name: 'EMAIL',
-  type: 'varchar2',
+  type: 'varchar',
   length: 320,
   nullable: true,
 })

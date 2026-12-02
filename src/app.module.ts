@@ -13,10 +13,6 @@ import { UsersModule } from './users/users.module.js';
 import { CompanyModule } from './company/company.module.js';
 import { NotificationsModule } from './notification/notification.module.js';
 import { ReportsModule } from './reports/reports.module.js';
-import { AdminModerationAndReports20261116100000 } from './database/migrations/20261116100000-AdminModerationAndReports.js';
-import { ApplicationDocumentsAndLifecycle20261118100000 } from './database/migrations/20261118100000-ApplicationDocumentsAndLifecycle.js';
-import { JobApplicationRequirements20261125100000 } from './database/migrations/20261125100000-JobApplicationRequirements.js';
-import { AccountSecurity20261126120000 } from './database/migrations/20261126120000-AccountSecurity.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -46,19 +42,16 @@ if (observeEnabled && (!observeAppKey || !observeAppSecret)) {
     TypeOrmModule.forRootAsync({
       inject: [ConfigService],
       useFactory: (config: ConfigService) => ({
-        type: 'oracle' as const,
+        type: 'postgres' as const,
         host: config.get<string>('DB_HOST'),
-        port: Number(config.get<string>('DB_PORT') ?? 1521),
-        serviceName: config.get<string>('DB_SERVICE_NAME'),
+        port: Number(config.get<string>('DB_PORT') ?? 5432),
+        database: config.get<string>('DB_NAME'),
         username: config.get<string>('DB_USERNAME'),
         password: config.get<string>('DB_PASSWORD'),
-        migrations: [
-          AdminModerationAndReports20261116100000,
-          ApplicationDocumentsAndLifecycle20261118100000,
-          JobApplicationRequirements20261125100000,
-          AccountSecurity20261126120000,
-        ],
-        migrationsRun: false,
+        ssl:
+          config.get<string>('DB_SSL') === 'true'
+            ? { rejectUnauthorized: false }
+            : false,
         autoLoadEntities: true,
         synchronize: config.get<string>('DB_SYNCHRONIZE') === 'true',
       }),

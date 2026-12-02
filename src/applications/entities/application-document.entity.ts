@@ -17,28 +17,28 @@ export enum ApplicationDocumentType {
 
 @Entity('APPLICATION_DOCUMENTS')
 export class ApplicationDocument {
-  @PrimaryGeneratedColumn({ name: 'DOCUMENT_ID', type: 'number' })
+  @PrimaryGeneratedColumn({ name: 'DOCUMENT_ID', type: 'int' })
   documentId: number;
 
-  @Column({ name: 'APPLICATION_ID', type: 'number' })
+  @Column({ name: 'APPLICATION_ID', type: 'int' })
   applicationId: number;
 
-  @Column({ name: 'DOCUMENT_TYPE', type: 'varchar2', length: 50 })
+  @Column({ name: 'DOCUMENT_TYPE', type: 'varchar', length: 50 })
   documentType: ApplicationDocumentType;
 
-  @Column({ name: 'ORIGINAL_NAME', type: 'varchar2', length: 255 })
+  @Column({ name: 'ORIGINAL_NAME', type: 'varchar', length: 255 })
   originalName: string;
 
-  @Column({ name: 'STORED_NAME', type: 'varchar2', length: 255, unique: true })
+  @Column({ name: 'STORED_NAME', type: 'varchar', length: 255, unique: true })
   storedName: string;
 
-  @Column({ name: 'MIME_TYPE', type: 'varchar2', length: 100 })
+  @Column({ name: 'MIME_TYPE', type: 'varchar', length: 100 })
   mimeType: string;
 
-  @Column({ name: 'FILE_SIZE', type: 'number' })
+  @Column({ name: 'FILE_SIZE', type: 'int' })
   fileSize: number;
 
-  @Column({ name: 'FILE_PATH', type: 'varchar2', length: 1000 })
+  @Column({ name: 'FILE_PATH', type: 'varchar', length: 1000 })
   filePath: string;
 
   @CreateDateColumn({ name: 'UPLOADED_AT', type: 'timestamp' })

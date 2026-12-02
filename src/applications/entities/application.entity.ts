@@ -30,19 +30,19 @@ export enum ApplicationStatus {
 export class Application {
   @PrimaryGeneratedColumn({
     name: 'APPLICATION_ID',
-    type: 'number',
+    type: 'int',
   })
   applicationId: number;
 
   @Column({
     name: 'JOBSEEKER_ID',
-    type: 'number',
+    type: 'int',
   })
   jobSeekerId: number;
 
   @Column({
     name: 'STATUS',
-    type: 'varchar2',
+    type: 'varchar',
     length: 30,
     default: ApplicationStatus.SUBMITTED,
   })
@@ -50,7 +50,7 @@ export class Application {
 
   @Column({
     name: 'COVER_LETTER',
-    type: 'varchar2',
+    type: 'varchar',
     length: 2000,
     nullable: true,
   })
@@ -58,7 +58,7 @@ export class Application {
 
   @Column({
     name: 'APPLICATION_ANSWERS',
-    type: 'clob',
+    type: 'text',
     nullable: true,
   })
   answers: string | null;

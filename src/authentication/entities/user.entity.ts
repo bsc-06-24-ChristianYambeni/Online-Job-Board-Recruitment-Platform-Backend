@@ -15,26 +15,26 @@ export class User {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @Column({ type: 'varchar2', length: 100 })
+  @Column({ type: 'varchar', length: 100 })
   name: string;
 
-  @Column({ type: 'varchar2', length: 150, unique: true })
+  @Column({ type: 'varchar', length: 150, unique: true })
   email: string;
 
-  @Column({ type: 'varchar2', length: 20, nullable: true })
+  @Column({ type: 'varchar', length: 20, nullable: true })
   phone: string | null;
 
-  @Column({ type: 'varchar2', length: 255, nullable: true })
+  @Column({ type: 'varchar', length: 255, nullable: true })
   resumeUrl: string | null;
 
-  @Column({ type: 'varchar2', length: 100, nullable: true })
+  @Column({ type: 'varchar', length: 100, nullable: true })
   location: string | null;
 
-  @Column({ type: 'varchar2', length: 1000, nullable: true })
+  @Column({ type: 'varchar', length: 1000, nullable: true })
   skills: string | null;
 
   @Column({
-    type: 'varchar2',
+    type: 'varchar',
     length: 255,
     select: false,
   })
@@ -42,20 +42,20 @@ export class User {
 
   // Job Seeker, Employer or Admin
   @Column({
-    type: 'varchar2',
+    type: 'varchar',
     length: 20,
     default: 'job_seeker',
   })
   role: UserRole;
 
-  @Column({ type: 'number', default: 0 })
+  @Column({ type: 'int', default: 0 })
   isEmailVerified: number;
 
   @OneToMany(() => Job, (job) => job.postedBy)
   jobs: Relation<Job[]>;
 
   @Column({
-    type: 'varchar2',
+    type: 'varchar',
     length: 64,
     nullable: true,
     select: false,
@@ -71,7 +71,7 @@ export class User {
 
   @Column({
     name: 'PASSWORD_RESET_TOKEN_HASH',
-    type: 'varchar2',
+    type: 'varchar',
     length: 64,
     nullable: true,
     select: false,
@@ -86,12 +86,12 @@ export class User {
   })
   passwordResetTokenExpiresAt: Date | null;
 
-  @Column({ name: 'TOKEN_VERSION', type: 'number', default: 0 })
+  @Column({ name: 'TOKEN_VERSION', type: 'int', default: 0 })
   tokenVersion: number;
 
   @Column({
     name: 'IS_ACTIVE',
-    type: 'number',
+    type: 'int',
     default: 1,
   })
   isActive: number;

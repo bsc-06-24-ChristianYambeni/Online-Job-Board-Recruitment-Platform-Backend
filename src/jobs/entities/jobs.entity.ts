@@ -36,14 +36,14 @@ export class Job {
   @Column({ type: 'varchar', length: 2000, nullable: false })
   description: string;
 
-  @Column({ type: 'varchar2', length: 100, nullable: false })
+  @Column({ type: 'varchar', length: 100, nullable: false })
   location: string;
 
   @Column({ type: 'timestamp', nullable: true })
   deadline: Date | null;
 
   @Index()
-  @Column({ type: 'varchar2', length: 20, default: JobStatus.PENDING })
+  @Column({ type: 'varchar', length: 20, default: JobStatus.PENDING })
   status: JobStatus;
 
   @ManyToOne(() => User, (user) => user.jobs, { onDelete: 'CASCADE' })
